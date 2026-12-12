@@ -350,7 +350,12 @@ export const meetingsRouter = createTRPCRouter({
 
       const [updatedMeeting] = await db
         .update(meetings)
-        .set(input)
+        .set({
+          ...input,
+          ...(input.agenda === undefined
+            ? {}
+            : { agenda: input.agenda?.trim() ? input.agenda : null }),
+        })
         .where(
           and(
             eq(meetings.id, input.id),
@@ -411,6 +416,9 @@ export const meetingsRouter = createTRPCRouter({
               name: sql<string>`${input.name}`.as("name"),
               userId: sql<string>`${ctx.auth.user.id}`.as("user_id"),
               agentId: agents.id,
+              agenda: sql<string | null>`${input.agenda?.trim() ? input.agenda : null}::text`.as(
+                "agenda"
+              ),
             })
             .from(agents)
             .where(

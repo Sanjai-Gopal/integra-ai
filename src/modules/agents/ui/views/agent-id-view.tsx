@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { toast } from "sonner";
 import { useState } from "react";
-import { ArrowRightIcon, PlusIcon, VideoIcon } from "lucide-react";
+import { ArrowRightIcon, PlusIcon, VideoIcon, AudioLinesIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
   useMutation,
@@ -28,6 +28,17 @@ interface Props {
   agentId: string;
 }
 
+const VOICE_LABELS: Record<string, string> = {
+  alloy: "Alloy",
+  ash: "Ash",
+  ballad: "Ballad",
+  coral: "Coral",
+  echo: "Echo",
+  sage: "Sage",
+  shimmer: "Shimmer",
+  verse: "Verse",
+};
+
 export const AgentIdView = ({ agentId }: Props) => {
   const trpc = useTRPC();
   const router = useRouter();
@@ -46,7 +57,6 @@ export const AgentIdView = ({ agentId }: Props) => {
         await queryClient.invalidateQueries(
           trpc.agents.getMany.queryOptions({})
         );
-        // TODO: Invalidate free tier usage
         router.push("/agents");
       },
       onError: (error) => {
@@ -57,26 +67,30 @@ export const AgentIdView = ({ agentId }: Props) => {
 
   const [RemoveConfirmation, confirmRemove] = useConfirm(
     "Are you sure?",
-    `The following action will remove ${data.meetingCount} associated meetings`
+    `This will delete ${data.meetingCount} associated meetings. Agents with active or processing meetings cannot be deleted.`
   );
 
   const handleRemoveAgent = async () => {
     const ok = await confirmRemove();
-
     if (!ok) return;
-
     await removeAgent.mutateAsync({ id: agentId });
   };
 
+  const voice = data.voice || "alloy";
+
   return (
     <>
-     <RemoveConfirmation />
-     <UpdateAgentDialog open={updateAgentDialogOpen} onOpenChange={setUpdateAgentDialogOpen} initialValues={data}/>
-     <NewMeetingDialog
-       open={newMeetingDialogOpen}
-       onOpenChange={setNewMeetingDialogOpen}
-       defaultAgentId={agentId}
-     />
+      <RemoveConfirmation />
+      <UpdateAgentDialog
+        open={updateAgentDialogOpen}
+        onOpenChange={setUpdateAgentDialogOpen}
+        initialValues={data}
+      />
+      <NewMeetingDialog
+        open={newMeetingDialogOpen}
+        onOpenChange={setNewMeetingDialogOpen}
+        defaultAgentId={agentId}
+      />
       <div className="flex-1 py-4 px-4 md:px-8 flex flex-col gap-y-4">
         <AgentIdViewHeader
           agentId={agentId}
@@ -108,19 +122,20 @@ export const AgentIdView = ({ agentId }: Props) => {
                 </Button>
               </div>
             </div>
-            <Link
-              href={`/meetings?agentId=${encodeURIComponent(agentId)}`}
-              className="w-fit"
-            >
+            <div className="flex flex-wrap items-center gap-2">
               <Badge
                 variant="outline"
-                className="flex items-center gap-x-2 [&>svg]:size-4 hover:bg-muted transition-colors"
+                className="flex items-center gap-x-2 [&>svg]:size-4"
               >
                 <VideoIcon className="text-blue-700" />
                 {data.meetingCount}{" "}
                 {data.meetingCount === 1 ? "meeting" : "meetings"}
               </Badge>
-            </Link>
+              <Badge variant="secondary" className="flex items-center gap-2">
+                <AudioLinesIcon className="size-4" />
+                Voice: {VOICE_LABELS[voice] ?? voice}
+              </Badge>
+            </div>
             <div className="flex flex-col gap-y-4">
               <p className="text-lg font-medium">Instructions</p>
               <p className="text-neutral-800">{data.instructions}</p>

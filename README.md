@@ -1,23 +1,23 @@
-# 🤖 Integra.AI
+# ðŸ¤– Integra.AI
 
 **Integra.AI** is an intelligent video calling platform powered by AI agents.
-These agents assist users during meetings with real-time responses, generate post-meeting summaries, and provide insights — automating the entire meeting lifecycle using **OpenAI Realtime API**, **Stream SDK**, and **Inngest** for workflow automation.
+These agents assist users during meetings with real-time responses, generate post-meeting summaries, and provide insights â€” automating the entire meeting lifecycle using **OpenAI Realtime API**, **Stream SDK**, and **Inngest** for workflow automation.
 
-## 📸 Screenshots
+## ðŸ“¸ Screenshots
 
 ![Integra.AI Dashboard](/public/image.png)
 
-## 🚀 Features
+## ðŸš€ Features
 
-- 🤖 AI-powered video calls with custom agents
-- 📞 Real-time video & chat using Stream SDK
-- 📝 Automatic meeting summaries & transcripts
-- 🔍 Smart transcript search & video playback
-- 🔐 Authentication with Better Auth
-- 📱 Mobile responsive design
-- ⚙️ Background jobs with Inngest
+- ðŸ¤– AI-powered video calls with custom agents
+- ðŸ“ž Real-time video & chat using Stream SDK
+- ðŸ“ Automatic meeting summaries & transcripts
+- ðŸ” Smart transcript search & video playback
+- ðŸ” Authentication with Better Auth
+- ðŸ“± Mobile responsive design
+- âš™ï¸ Background jobs with Inngest
 
-## 🛠️ Tech Stack
+## ðŸ› ï¸ Tech Stack
 
 - **Frontend:** Next.js 15.3.8, TypeScript, Tailwind CSS, ShadCN/UI
 - **Backend:** Inngest (serverless event orchestration)
@@ -27,30 +27,24 @@ These agents assist users during meetings with real-time responses, generate pos
 - **Authentication:** Better Auth
 - **Deployment:** Vercel
 
-## 📁 Project Structure (Short)
+## ðŸ“ Project Structure
 
 ```text
-components.json
-drizzle.config.ts
-eslint.config.mjs
-next-env.d.ts
-next.config.ts
-package.json
-postcss.config.mjs
-tsconfig.json
-public/
 src/
-  app/          # Next.js app router pages
-  components/   # Reusable UI components
-  db/           # Database configuration and schema
-  hooks/        # Custom React hooks
-  inngest/      # Background job functions
-  lib/          # Utility libraries
-  modules/      # Feature-specific modules (agents, auth, etc.)
-  trpc/         # tRPC API routes and client
+  app/          # App Router pages, layouts, and API routes
+  components/   # Shared application components and UI primitives
+  db/           # Drizzle client and PostgreSQL schema
+  hooks/        # Shared React hooks
+  inngest/      # Inngest client and background functions
+  lib/          # Authentication, Stream clients, and shared utilities
+  modules/      # Feature modules: agents, auth, call, dashboard, home, meetings
+  trpc/         # tRPC initialization, routers, server and browser clients
 ```
 
-## ⚙️ Environment Variables
+For procedure inputs, authorization, return shapes, errors, and client examples,
+see the [tRPC API Reference](docs/trpc-api-reference.md).
+
+## âš™ï¸ Environment Variables
 
 The repository includes an [`env.example`](env.example) template in the project root. Copy it to `.env.local`:
 
@@ -126,7 +120,7 @@ The registered callback URLs for the default local port are `http://localhost:30
 - Never expose server secrets, API secrets, database credentials, or signing keys through `NEXT_PUBLIC_` variables.
 - Keep `.env.local` private and never commit it to Git. The current `.gitignore` does not exclude environment files, so check `git status` before staging files and make sure `.env.local` is not included in a commit.
 
-## 🚀 Development Flow
+## ðŸš€ Development Flow
 
 ### Prerequisites and dependency installation
 
@@ -173,7 +167,7 @@ Start the local development server:
 npm run dev
 ```
 
-## 📦 Installation
+## ðŸ“¦ Installation
 
 Only run these when working on webhooks or Inngest workflows:
 
@@ -194,12 +188,19 @@ npm run start
 
 For `dev:webhook` to work, configure your own ngrok static domain in the `dev:webhook` script in `package.json`.
 
-## 🧠 How It Works
+## ðŸ§  How It Works
 
 - **AI Agent Creation:** Users create an agent and define its role and instructions.
 - **Video Meeting:** Stream Video provides the real-time meeting and participant infrastructure.
 - **Live AI Agent:** When a meeting starts, the Stream webhook reaches `/api/webhook`. The handler loads the meeting's agent, connects it through `streamVideo.video.connectOpenAi`, and applies its saved instructions with `updateSession`.
 - **Post-Meeting Automation:** Stream lifecycle events trigger Inngest processing for transcripts, summaries, and related tasks.
 - **Storage:** Meeting data, transcripts, and recordings are stored by the application's backend.
+
 - **Stream Integration Guide:** See [Stream Video and Chat SDK Integration](docs/stream-integration.md) for credentials, tokens, providers, webhooks, and local setup.
-- **Architecture Guide:** See [Live AI Agent and OpenAI Realtime Architecture](CONTRIBUTING.md#live-ai-agent-and-openai-realtime-architecture) in the contributor guide.
+- **App Router and Hydration:** See [Next.js App Router Routes and RSC Hydration](docs/app-router-and-hydration.md) for the route map, layout hierarchy, and server/client query hydration patterns.
+- **Architecture Guide:** See [Project Architecture and Module Layout](docs/architecture.md).
+- **Live-agent details:** See [Live AI Agent and OpenAI Realtime Architecture](CONTRIBUTING.md#live-ai-agent-and-openai-realtime-architecture) in the contributor guide.
+
+## ðŸ› ï¸ Troubleshooting
+
+For common setup and development issues, see the [Troubleshooting & FAQ](docs/troubleshooting-faq.md).
